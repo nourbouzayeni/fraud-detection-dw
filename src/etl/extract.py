@@ -20,8 +20,6 @@ IDENTITY_COLS = [
     "id_12", "id_15", "id_16", "id_28", "id_29", "id_31",
     "id_35", "id_36", "id_37", "id_38",
 ]
-
-
 def extract(nrows=None):
     """Retourne (transactions, identites). nrows : nombre de transactions a lire (mode test)."""
     tr = pd.read_csv(IEEE_TRANSACTION, usecols=TRANSACTION_COLS, nrows=nrows)

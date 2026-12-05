@@ -27,8 +27,8 @@ def transform(tr, idt):
     df = tr.merge(idt, on="TransactionID", how="left", validate="one_to_one")
     if len(df) != n_avant:
         raise ValueError(f"La jointure a change le nombre de lignes : {n_avant} -> {len(df)}")
-    log.info("Transform : jointure OK (%s lignes, %.1f %% avec identite)",
-             f"{len(df):,}", 100 * df["DeviceType"].notna().mean() if "DeviceType" in df else 0)
+    pct_identite = 100 * df["TransactionID"].isin(idt["TransactionID"]).mean()
+    log.info("Transform : jointure OK (%s lignes, %.1f %% avec identite)", f"{len(df):,}", pct_identite)
 
     # --- temps (relatif : aucune date reelle inventee) ---
     jour = df["TransactionDT"] // 86400
@@ -74,3 +74,4 @@ def transform(tr, idt):
     for nom, d in dims.items():
         log.info("Transform : %-13s %s lignes distinctes", nom, f"{len(d):,}")
     return dims, f
+

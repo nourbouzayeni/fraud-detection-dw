@@ -5,13 +5,18 @@ Lancement (depuis la racine du projet) :
     python src/etl/run_etl.py                    # chargement complet
 Pour repartir de zero : python src/etl/create_schema.py  (vide l'entrepot), puis relancer l'ETL.
 """
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 import argparse
 import logging
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
-
 from sqlalchemy import text
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
@@ -20,7 +25,7 @@ from config import ROOT
 from etl.extract import extract
 from etl.load import load
 from etl.transform import transform
-from utils.db_connection import get_engine
+from utiles.db_connection import get_engine
 
 LOGS = ROOT / "logs"
 QUALITE = ROOT / "reports" / "data_quality"
@@ -75,14 +80,18 @@ def main():
     debut = time.time()
     engine = get_engine()
 
-    tr, idt = extract(args.sample)
-    n_source, fraudes_source = len(tr), tr["isFraud"].sum()
-    dims, fait = transform(tr, idt)
-    load(engine, dims, fait)
+    try:
+        tr, idt = extract(args.sample)
+        n_source, fraudes_source = len(tr), tr["isFraud"].sum()
+        dims, fait = transform(tr, idt)
+        load(engine, dims, fait)
 
-    with engine.begin() as conn:
-        conn.exec_driver_sql(INDEXES_SQL.read_text(encoding="utf-8"))
-    log.info("Index crees")
+        with engine.begin() as conn:
+            conn.exec_driver_sql(INDEXES_SQL.read_text(encoding="utf-8"))
+        log.info("Index crees")
+    except Exception:
+        log.exception("ETL EN ECHEC")  # l'erreur complete est ecrite dans logs/etl_*.log
+        sys.exit(1)
 
     ok = controle_qualite(engine, n_source, fraudes_source, horodatage, log)
     log.info("Termine en %.1f s : %s", time.time() - debut,
@@ -92,3 +101,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
