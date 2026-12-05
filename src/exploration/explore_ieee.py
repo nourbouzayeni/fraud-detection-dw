@@ -1,14 +1,7 @@
 """
 Exploration du dataset IEEE-CIS Fraud Detection (Phase 1).
 
-Emplacement : src/exploration/explore_ieee.py
 Lancement   : python src/exploration/explore_ieee.py   (depuis la racine du projet)
-
-Sorties dans reports/exploration/ :
-  - missing_transaction.csv / missing_identity.csv
-  - fraud_by_<colonne>.csv
-  - graphiques .png
-  - fiche_sources.md (a copier dans le rapport)
 """
 import sys
 from pathlib import Path

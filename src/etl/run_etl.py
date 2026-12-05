@@ -3,7 +3,6 @@
 Lancement (depuis la racine du projet) :
     python src/etl/run_etl.py --sample 10000     # test rapide sur 10 000 transactions
     python src/etl/run_etl.py                    # chargement complet
-Pour repartir de zero : python src/etl/create_schema.py  (vide l'entrepot), puis relancer l'ETL.
 """
 
 import sys

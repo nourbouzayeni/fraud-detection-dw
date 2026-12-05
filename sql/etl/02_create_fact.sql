@@ -1,8 +1,4 @@
-
--- ============================================
--- FRAUD DETECTION DW
 -- 02 - CREATION DE LA TABLE DE FAITS
--- ============================================
 
 CREATE TABLE IF NOT EXISTS dw.fait_transaction (
 

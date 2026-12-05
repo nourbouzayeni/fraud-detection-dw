@@ -10,13 +10,7 @@ Lancement depuis la racine du projet :
     python models/train_models.py --sample 100000
     python models/train_models.py
 
-Sorties :
-    reports/ml/comparaison_modeles.csv
-    reports/ml/pr_curves.png
-    reports/ml/feature_importance_lgbm.csv
-    reports/ml/metrics_best.json
-    models/best_model.joblib
-    data/processed/predictions_test.csv
+
 """
 
 import argparse

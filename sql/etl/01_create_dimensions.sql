@@ -1,8 +1,4 @@
-
--- ============================================
--- FRAUD DETECTION DW
 -- 01 - CREATION DES DIMENSIONS
--- ============================================
 
 -- 1. DIMENSION TEMPS
 CREATE TABLE IF NOT EXISTS dw.dim_temps (

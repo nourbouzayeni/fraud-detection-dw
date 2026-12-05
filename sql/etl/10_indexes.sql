@@ -1,8 +1,5 @@
 
--- ============================================
--- FRAUD DETECTION DW
 -- 10 - CREATION DES INDEX
--- ============================================
 
 -- Index sur les cles etrangeres
 CREATE INDEX IF NOT EXISTS idx_fait_date
